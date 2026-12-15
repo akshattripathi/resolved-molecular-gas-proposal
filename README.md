@@ -2,6 +2,8 @@
 
 A reproducible Python workflow for target selection, multi-band spatial image compositing, emission-line excitation diagnostics, and constraint-based observation scheduling. Built to support Gemini NIFS near-infrared integral-field spectroscopy (IFS) proposals investigating warm molecular gas in post-starburst galaxies (SPOGs).
 
+> **Data Availability Note:** To respect proprietary telescope and collaboration data-sharing policies, raw `.fits` spectral frames and unpublished emission-line flux `.csv` tables have been omitted from this public repository. All reduction notes, analysis scripts, and final publication-grade visualizations are included for reproducibility.
+
 ## Key Analytical Components
 
 * **Multi-Band Spatial Reprojection & Image Compositing (`rgb_image.py`):** Aligns and interpolates multi-wavelength raster data onto unified World Coordinate System (WCS) grids (`Astropy`, `reproject`, `spectral-cube`), applies iterative `sigma_clip` outlier rejection, and generates high-DPI Lupton RGB composites with zoomed spatial insets.
