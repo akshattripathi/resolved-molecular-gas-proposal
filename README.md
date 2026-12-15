@@ -1,11 +1,32 @@
 # Resolved Molecular Gas Proposal Pipeline
 
-Python codebase for target selection, observation scheduling, spatial image compositing, and emission-line diagnostics supporting Gemini NIFS integral-field spectroscopy proposals on post-starburst galaxies.
+A reproducible Python workflow for target selection, multi-band spatial image compositing, emission-line excitation diagnostics, and constraint-based observation scheduling. Built to support Gemini NIFS near-infrared integral-field spectroscopy (IFS) proposals investigating warm molecular gas in post-starburst galaxies (SPOGs).
+
+## Key Analytical Components
+
+* **Multi-Band Spatial Reprojection & Image Compositing (`rgb_image.py`):** Aligns and interpolates multi-wavelength raster data onto unified World Coordinate System (WCS) grids (`Astropy`, `reproject`, `spectral-cube`), applies iterative `sigma_clip` outlier rejection, and generates high-DPI Lupton RGB composites with zoomed spatial insets.
+* **Optical & Near-IR Diagnostic Modeling (`emission_lines.py`):** Evaluates ionized and warm molecular gas excitation regimes using optical BPT and near-infrared H₂ line-ratio diagnostics (`NumPy`, `Matplotlib`, `Seaborn`).
+* **Constraint-Based Observation Scheduling (`plan_obs.py`, `plan_obs_multiple.py`):** Automates target feasibility filtering and scheduling optimization across multi-target catalogs based on airmass thresholds, lunar separation, and seasonal visibility windows (`astroplan`).
+* **Radial Profile & Spatial Aperture Extraction (`FWHM_calc/`):** Measures point-spread function Full Width at Half Maximum (`get_fwhm.py`) and generates standardized spatial aperture region files (`get_reg.py`) across 40+ candidate targets.
+
+## Sample Outputs
+
+| Optical & Near-IR Diagnostics | Spatial Target Composite |
+| :---: | :---: |
+| ![Optical BPT Diagram](final_images/optical_BPT.png) | ![SPOG 21781 Composite](final_images/spog21781.png) |
+| ![Near-IR H2 Diagnostic](final_images/h2_diagnostic_diagram.png) | ![SPOG 31389 Composite](final_images/spog31389.png) |
 
 ## Repository Structure
-- `emission_lines.py` — Optical (BPT) and near-infrared (H₂) emission-line diagnostic modeling.
-- `rgb_image.py` — Multi-band WCS coordinate reprojection, sigma-clipping, and Lupton RGB composite generation.
-- `plan_obs.py` / `plan_obs_multiple.py` — Automated target visibility, airmass, and observation-window scheduling.
-- `FWHM_calc/` — Radial profile FWHM extraction (`get_fwhm.py`) and DS9 spatial region generation (`get_reg.py`).
-- `final_images/` — Publication and proposal diagnostic figures.
-- `notes.txt` & `ITC_results.pdf` — Target coordinate tables, selection criteria, and Gemini NIFS Integration Time Calculator SNR benchmarks.
+
+```text
+├── emission_lines.py         # Optical (BPT) & near-IR (H2) diagnostic modeling
+├── rgb_image.py              # WCS reprojection, sigma-clipping, & Lupton RGB composites
+├── plan_obs.py               # Single-target visibility & airmass window modeling
+├── plan_obs_multiple.py      # Multi-target batch observation scheduling
+├── FWHM_calc/
+│   ├── get_fwhm.py           # Radial profile FWHM calculation
+│   ├── get_reg.py            # Automated spatial region (.reg) generation
+│   └── *.dat / *.reg         # Target radial profile tables & aperture definitions
+├── final_images/             # Publication & proposal diagnostic visualizations
+├── notes.txt                 # Target coordinate tables & WISE/SFR selection criteria
+└── ITC_results.pdf           # Integration Time Calculator (ITC) SNR & exposure benchmarks
